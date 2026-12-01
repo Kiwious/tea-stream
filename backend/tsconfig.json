@@ -30,7 +30,7 @@
 			"@prisma/generated/*": ["prisma/generated/*"]
 		},
 		"resolveJsonModule": true,
-		"types": ["node"],
+		"types": ["node", "jest"],
 		"jsx": "react-jsx"
 	}
 }
