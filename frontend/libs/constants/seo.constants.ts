@@ -20,4 +20,4 @@ export const SITE_NAME = 'TeaStream'
 export const SITE_DESCRIPTION =
 	'TeaStream is a live streaming platform that connects streamers and viewers. Share your passions and join the TeaStream community!'
 
-export const SITE_EMAILS = ["help@kiwicord.de"]
+export const SITE_EMAILS = ["help@tea-stream.de"]

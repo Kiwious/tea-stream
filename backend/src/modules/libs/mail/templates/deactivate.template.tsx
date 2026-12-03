@@ -70,10 +70,10 @@ export function DeactivateTemplate({ metadata, token }: Props) {
 							If you have any questions or troubles, please don't
 							be shy and contact us on this E-Mail{' '}
 							<Link
-								href='mailto:help@kiwicord.de'
+								href='mailto:help@tea-stream.de'
 								className='text-[#18b9ae] underline'
 							>
-								help@kiwicord.de
+								help@tea-stream.de
 							</Link>
 						</Text>
 					</Section>
