@@ -17,12 +17,12 @@ export const MESSAGES = {
 		`📝 About: <b>${user.bio || 'Not specified'}</b>\n\n` +
 		`🔧 Click the button below to go to your profile settings.`,
 	follows: (user: User) =>
-		`📺 <a href="https://teastream.ru/${user.username}">${user.username}</a>`,
+		`📺 <a href="https://tea-stream.de/${user.username}">${user.username}</a>`,
 	resetPassword: (token: string, metadata: SessionMetadata) =>
 		`<b>🔒 Password Reset</b>\n\n` +
 		`You requested a password reset for your account on the <b>TeaStream</b> platform.\n\n` +
 		`To create a new password, please follow the link below:\n\n` +
-		`<b><a href="https://teastream.ru/account/recovery/${token}">Reset password</a></b>\n\n` +
+		`<b><a href="https://tea-stream.de/account/reset/${token}">Reset password</a></b>\n\n` +
 		`📅 <b>Request date:</b> ${new Date().toLocaleDateString()} at ${new Date().toLocaleTimeString()}\n\n` +
 		`🖥️ <b>Request information:</b>\n\n` +
 		`🌍 <b>Location:</b> ${metadata.location.country}, ${metadata.location.city}\n` +
@@ -56,27 +56,27 @@ export const MESSAGES = {
 		`Your account has been completely erased from the TeaStream database. All your data and information have been permanently deleted. ❌\n\n` +
 		`🔒 You will no longer receive notifications via Telegram or email.\n\n` +
 		`If you want to return to the platform, you can sign up using the following link:\n` +
-		`<b><a href="https://teastream.ru/account/create">Sign up on TeaStream</a></b>\n\n` +
+		`<b><a href="https://tea-stream.de/account/create">Sign up on TeaStream</a></b>\n\n` +
 		`Thank you for being with us! We will always be happy to see you on the platform. 🚀\n\n` +
 		`Best regards,\n` +
 		`The TeaStream Team`,
 	streamStart: (channel: User) =>
 		`<b>📡 A stream has started on the ${channel.displayName} channel!</b>\n\n` +
-		`Watch here: <a href="https://teastream.ru/${channel.username}">Go to the stream</a>`,
+		`Watch here: <a href="https://tea-stream.de/${channel.username}">Go to the stream</a>`,
 	newFollowing: (follower: User, followersCount: number) =>
 		`<b>👥 You have a new follower!</b>\n\n` +
-		`It's <a href="https://teastream.ru/${follower.username}">${follower.displayName}</a>\n\n` +
+		`It's <a href="https://tea-stream.de/${follower.username}">${follower.displayName}</a>\n\n` +
 		`Total followers on your channel: ${followersCount}`,
 	newSponsorship: (plan: SponsorshipPlan, sponsor: User) =>
 		`<b>🎉 New sponsor!</b>\n\n` +
 		`You have received a new sponsorship for the <b>${plan.title}</b> plan.\n` +
 		`💰 Amount: <b>${plan.price} €</b>\n` +
-		`👤 Sponsor: <a href="https://teastream.ru/${sponsor.username}">${sponsor.displayName}</a>\n` +
+		`👤 Sponsor: <a href="https://tea-stream.de/${sponsor.username}">${sponsor.displayName}</a>\n` +
 		`📅 Date: <b>${new Date().toLocaleDateString()} at ${new Date().toLocaleTimeString()}</b>\n\n` +
 		`Thank you for your work and support on the TeaStream platform!`,
 	enableTwoFactor:
 		`🔐 Secure your account!\n\n` +
-		`Enable two-factor authentication in your <a href="https://teastream.ru/dashboard/settings">account settings</a>.`,
+		`Enable two-factor authentication in your <a href="https://tea-stream.de/dashboard/settings">account settings</a>.`,
 	verifyChannel:
 		`<b>🎉 Congratulations! Your channel has been verified</b>\n\n` +
 		`We're happy to let you know that your channel is now verified and you've received an official badge.\n\n` +
