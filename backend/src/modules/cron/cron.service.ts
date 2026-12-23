@@ -21,7 +21,7 @@ export class CronService {
 	@Cron(CronExpression.EVERY_DAY_AT_MIDNIGHT)
 	public async deleteDeactivatedAccounts() {
 		const sevenDaysAgo = new Date()
-		sevenDaysAgo.setDate(sevenDaysAgo.getDay() - 7)
+		sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7)
 
 		const deactivatedAccounts = await this.prismaService.user.findMany({
 			where: {
