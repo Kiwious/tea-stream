@@ -7,22 +7,29 @@ export class ChannelService {
 	constructor(private readonly prismaService: PrismaService) {}
 
 	public async findRecommended() {
-		const channels = await this.prismaService.user.findMany({
-			where: {
-				isDeactivated: false
-			},
-			orderBy: {
-				followers: {
-					_count: 'desc'
-				}
-			},
-			include: {
-				stream: true
-			},
-			take: 7
-		})
+		const [demo, channels] = await Promise.all([
+			this.prismaService.user.findUnique({
+				where: { username: 'demo', isDeactivated: false },
+				include: { stream: true }
+			}),
+			this.prismaService.user.findMany({
+				where: {
+					isDeactivated: false,
+					username: { not: 'demo' }
+				},
+				orderBy: {
+					followers: {
+						_count: 'desc'
+					}
+				},
+				include: {
+					stream: true
+				},
+				take: 7
+			})
+		])
 
-		return channels
+		return demo ? [demo, ...channels.slice(0, 6)] : channels
 	}
 
 	public async findByUsername(username: string) {

@@ -70,6 +70,7 @@
 		"video": {
 			"offline": "is offline",
 			"loading": "Connecting...",
+			"demo": "TeaStream Demo",
 			"player": {
 				"volume": "Volume",
 				"fullscreen": {
@@ -80,7 +81,9 @@
 		},
 		"info": {
 			"viewers": "viewers",
-			"offline": "Offline"
+			"offline": "Offline",
+			"demoInfo": "Demo channel",
+			"demoStreamTitle": "Welcome to TeaStream"
 		},
 		"actions": {
 			"follow": {
@@ -107,7 +110,8 @@
 		"aboutChannel": {
 			"heading": "About",
 			"followersCount": "followers",
-			"noDescription": "No description provided"
+			"noDescription": "No description provided",
+			"demoDescription": "Use this channel to try out TeaStream without signing up. Some features are disabled in demo mode."
 		},
 		"sponsors": {
 			"heading": "Channel sponsors"

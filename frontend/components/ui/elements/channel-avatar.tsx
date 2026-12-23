@@ -3,6 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { Avatar, AvatarFallback, AvatarImage } from '../common/avatar'
 import { cn } from 'cn'
 import { getMediaSource } from '@/utils/get-media-source'
+import { DEMO_USERNAME } from '@/libs/constants/demo.constants'
 
 const avatarSizes = cva('', {
 	variants: {

@@ -8,6 +8,7 @@ import {
 } from '@/components/ui/common/card'
 import { Skeleton } from '@/components/ui/common/skeleton'
 import type { FindChannelByUsernameQuery } from '@/graphql/generated/output'
+import { DEMO_USERNAME } from '@/libs/constants/demo.constants'
 import { getSocialIcon } from '@/utils/getSocialIcon'
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
@@ -18,6 +19,8 @@ interface Props {
 
 export function AboutChannel({ channel }: Props) {
 	const t = useTranslations('stream.aboutChannel')
+
+	const isDemo = channel.username === DEMO_USERNAME
 
 	return (
 		<Card className='mt-6'>
@@ -34,7 +37,9 @@ export function AboutChannel({ channel }: Props) {
 					{t('followersCount')}
 				</div>
 				<div className='text-muted-foreground text-[15px]'>
-					{channel.bio ?? t('noDescription')}
+					{isDemo
+						? t('demoDescription')
+						: (channel.bio ?? t('noDescription'))}
 				</div>
 				{channel.socialLinks.length > 0 && (
 					<div className='grid gap-x-3 md:grid-cols-3 xl:grid-cols-8'>

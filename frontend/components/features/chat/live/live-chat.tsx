@@ -25,6 +25,7 @@ import { SendMessageForm } from './send-message-form'
 import { MessagesList } from './messages-list'
 import { ChatInfo } from './chat-info'
 import { useCurrent } from '@/hooks/useCurrent'
+import { DEMO_USERNAME } from '@/libs/constants/demo.constants'
 
 interface Props {
 	channel: FindChannelByUsernameQuery['findChannelByUsername']
@@ -68,7 +69,8 @@ export function LiveChat({
 	const participant = useRemoteParticipant(channel.id)
 
 	const isOnline =
-		participant && connectionState === ConnectionState.Connected
+		channel.username === DEMO_USERNAME ||
+		(participant && connectionState === ConnectionState.Connected)
 
 	const isDisabled =
 		!isOnline ||

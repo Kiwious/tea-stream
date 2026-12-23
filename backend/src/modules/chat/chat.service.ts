@@ -35,14 +35,16 @@ export class ChatService {
 		const { text, streamId } = input
 
 		const stream = await this.prismaService.stream.findUnique({
-			where: { id: streamId }
+			where: { id: streamId },
+			include: { user: true }
 		})
 
 		if (!stream) {
 			throw new NotFoundException('Stream not found')
 		}
 
-		if (!stream.isLive) {
+		// the demo channel plays a local video instead of a real stream
+		if (!stream.isLive && stream.user?.username !== 'demo') {
 			throw new BadRequestException('Stream not live')
 		}
 

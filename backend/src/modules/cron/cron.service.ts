@@ -21,7 +21,7 @@ export class CronService {
 	@Cron(CronExpression.EVERY_DAY_AT_MIDNIGHT)
 	public async deleteDeactivatedAccounts() {
 		const sevenDaysAgo = new Date()
-		sevenDaysAgo.setDate(sevenDaysAgo.getDay() - 7)
+		sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7)
 
 		const deactivatedAccounts = await this.prismaService.user.findMany({
 			where: {
@@ -147,6 +147,16 @@ export class CronService {
 				createdAt: {
 					lte: sevenDaysAgo
 				}
+			}
+		})
+	}
+
+	@Cron(CronExpression.EVERY_30_MINUTES)
+	public async deleteOldDemoMessages() {
+		await this.prismaService.chatMessage.deleteMany({
+			where: {
+				stream: { user: { username: 'demo' } },
+				createdAt: { lte: new Date(Date.now() - 30 * 60 * 1000) }
 			}
 		})
 	}

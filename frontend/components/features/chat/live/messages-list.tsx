@@ -8,6 +8,7 @@ import {
 } from '@/graphql/generated/output'
 import { useEffect, useState } from 'react'
 import { MessageItem } from './message-item'
+import { DEMO_USERNAME } from '@/libs/constants/demo.constants'
 
 interface Props {
 	channel: FindChannelByUsernameQuery['findChannelByUsername']
@@ -59,6 +60,8 @@ export function MessagesList({ channel }: Props) {
 					message={message}
 					key={index}
 					isSponsor={sponsorIds.has(message.user.id)}
+					isDemo={message.user.username === DEMO_USERNAME}
+					isOwnerChannel={message.user.id === channel.id}
 				/>
 			))}
 		</div>

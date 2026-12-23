@@ -6,10 +6,12 @@ import {
 } from '@livekit/components-react'
 import { ConnectionState, Track } from 'livekit-client'
 import { JSX } from 'react/jsx-runtime'
+import { DemoStream } from './demo-stream'
 import { OfflineStream } from './offline-stream'
 import { LoadingStream } from './loading-stream'
 import { StreamPlayer } from './stream-player'
 import { Skeleton } from '@/components/ui/common/skeleton'
+import { DEMO_USERNAME } from '@/libs/constants/demo.constants'
 
 interface Props {
 	channel: FindChannelByUsernameQuery['findChannelByUsername']
@@ -26,7 +28,13 @@ export function StreamVideo({ channel }: Props) {
 
 	let content: JSX.Element
 
-	if (!participant && connectionState === ConnectionState.Connected) {
+	if (channel.username === DEMO_USERNAME) {
+		content = (
+			<StreamPlayer>
+				<DemoStream />
+			</StreamPlayer>
+		)
+	} else if (!participant && connectionState === ConnectionState.Connected) {
 		content = <OfflineStream channel={channel} />
 	} else if (!participant || tracks.length === 0) {
 		content = <LoadingStream />
