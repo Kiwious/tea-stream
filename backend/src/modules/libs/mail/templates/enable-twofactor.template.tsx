@@ -53,10 +53,10 @@ export function EnableTwoFactorTemplate({ domain }: Props) {
 							If you have any questions, please contact our
 							support team at{' '}
 							<Link
-								href='mailto:help@teastream.ru'
+								href='mailto:help@tea-stream.de'
 								className='text-[#18b9ae] underline'
 							>
-								help@teastream.ru
+								help@tea-stream.de
 							</Link>
 							.
 						</Text>

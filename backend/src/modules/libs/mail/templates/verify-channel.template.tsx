@@ -41,10 +41,10 @@ export function VerifyChannelTemplate() {
 						<Text className='text-gray-600'>
 							If you have any questions, email us at{' '}
 							<Link
-								href='mailto:help@teastream.ru'
+								href='mailto:help@tea-stream.de'
 								className='text-[#18b9ae] underline'
 							>
-								help@teastream.ru
+								help@tea-stream.de
 							</Link>
 						</Text>
 					</Section>

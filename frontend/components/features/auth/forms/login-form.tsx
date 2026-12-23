@@ -126,7 +126,7 @@ export function LoginForm({ isDemo }: Props) {
 									<div className='flex w-full items-center justify-between'>
 										<div>{t('passwordLabel')}</div>
 										<Link
-											href='/account/recovery'
+											href='/account/reset'
 											tabIndex={-1}
 											className='ml-auto inline-block text-sm'
 										>
