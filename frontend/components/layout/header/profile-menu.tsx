@@ -7,13 +7,14 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger
 } from '@/components/ui/common/dropdown-menu'
+import { Button } from '@/components/ui/common/button'
 import { toast } from '@/components/ui/common/toast'
 import { ChannelAvatar } from '@/components/ui/elements/channel-avatar'
 import { useLogoutUserMutation } from '@/graphql/generated/output'
 import { useApolloClient } from '@apollo/client/react'
 import { useAuth } from '@/hooks/useAuth'
 import { useCurrent } from '@/hooks/useCurrent'
-import { LayoutDashboard, Loader, LogOut, User } from 'lucide-react'
+import { LayoutDashboard, Loader, LogOut, RotateCw, User } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -25,7 +26,7 @@ export function ProfileMenu() {
 
 	const { exit } = useAuth()
 	const client = useApolloClient()
-	const { user, isLoadingProfile } = useCurrent()
+	const { user, isLoadingProfile, error, refetch } = useCurrent()
 
 	const [logout] = useLogoutUserMutation({
 		onCompleted: async () => {
@@ -44,6 +45,21 @@ export function ProfileMenu() {
 			})
 		}
 	})
+
+	if (error && !user && !isLoadingProfile) {
+		return (
+			<Button
+				variant='ghost'
+				size='icon'
+				aria-label={t('retry')}
+				title={t('retry')}
+				// a repeated failure lands in `error` again
+				onClick={() => refetch().catch(() => {})}
+			>
+				<RotateCw />
+			</Button>
+		)
+	}
 
 	return isLoadingProfile || !user ? (
 		<Loader className='text-muted-foreground size-6 animate-spin' />

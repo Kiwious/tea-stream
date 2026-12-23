@@ -8,6 +8,7 @@
 				"login": "Anmelden",
 				"register": "Registrieren",
 				"profileMenu": {
+					"retry": "Profil konnte nicht geladen werden. Erneut versuchen",
 					"logoutSuccess": "Du hast dich erfolgreich abgemeldet",
 					"channel": "Mein Kanal",
 					"dashboard": "Dashboard",
@@ -17,7 +18,8 @@
 						"loading": "Wird geladen...",
 						"empty": "Du hast keine Benachrichtigungen"
 					}
-				}
+				},
+				"demoButton": "Demo ausprobieren"
 			},
 			"search": {
 				"placeholder": "Suchen"
@@ -204,6 +206,8 @@
 			"passwordDescription": "Das Passwort, das du bei der Registrierung festgelegt hast.",
 			"forgotPassword": "Passwort vergessen?",
 			"submitButton": "Anmelden",
+			"or": "oder",
+			"demoButton": "Demo ausprobieren",
 			"successMessage": "Du hast dich erfolgreich angemeldet",
 			"errorMessage": "Fehler bei der Anmeldung"
 		},
