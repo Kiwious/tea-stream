@@ -71,6 +71,7 @@
 		"video": {
 			"offline": "ist offline",
 			"loading": "Verbinden...",
+			"demo": "TeaStream Demo",
 			"player": {
 				"volume": "Lautstärke",
 				"fullscreen": {

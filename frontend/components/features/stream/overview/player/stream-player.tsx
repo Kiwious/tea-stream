@@ -3,17 +3,19 @@
 
 import { useTracks } from '@livekit/components-react'
 import { RemoteParticipant, Track } from 'livekit-client'
-import { useEffect, useRef, useState } from 'react'
+import { PropsWithChildren, useEffect, useRef, useState } from 'react'
 import { VolumeControl } from './volume-control'
 import { useEventListener } from 'usehooks-ts'
 import { FullscreenControl } from './fullscreen-control'
 
 interface Props {
 	participant?: RemoteParticipant
-	src?: string
 }
 
-export function StreamPlayer({ participant, src }: Props) {
+export function StreamPlayer({
+	participant,
+	children
+}: PropsWithChildren<Props>) {
 	const videoRef = useRef<HTMLVideoElement>(null)
 	const wrapperRef = useRef<HTMLDivElement>(null)
 
@@ -73,7 +75,7 @@ export function StreamPlayer({ participant, src }: Props) {
 
 	return (
 		<div ref={wrapperRef} className='relative flex h-full'>
-			<video ref={videoRef} src={src} autoPlay={!!src} loop muted playsInline />
+			{children ?? <video ref={videoRef} />}
 			<div className='absolute top-0 size-full opacity-0 hover:opacity-100'>
 				<div className='absolute bottom-0 flex h-16 w-full items-center justify-between px-4'>
 					<VolumeControl
