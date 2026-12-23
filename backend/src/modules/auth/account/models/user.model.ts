@@ -11,15 +11,13 @@ import { StreamModel } from '@/src/modules/stream/models/stream.model'
 import { SocialLinkModel } from '../../profile/models/social-link.model'
 
 @ObjectType()
-export class UserModel implements User {
+// Publicly queryable: private fields belong in ProfileModel, secrets in no model
+export class UserModel implements Omit<
+	User,
+	'email' | 'password' | 'telegramId' | 'isTotpEnabled' | 'totpSecret'
+> {
 	@Field(() => ID)
 	id!: string
-
-	@Field(() => String)
-	email!: string
-
-	@Field(() => String)
-	password!: string
 
 	@Field(() => String)
 	username!: string
@@ -33,20 +31,11 @@ export class UserModel implements User {
 	@Field(() => String, { nullable: true })
 	bio!: string | null
 
-	@Field(() => String, { nullable: true })
-	telegramId!: string
-
 	@Field(() => Boolean)
 	isEmailVerified!: boolean
 
 	@Field(() => Boolean)
 	isVerified!: boolean
-
-	@Field(() => Boolean)
-	isTotpEnabled!: boolean
-
-	@Field(() => String, { nullable: true })
-	totpSecret!: string | null
 
 	@Field(() => Boolean)
 	isDeactivated!: boolean

@@ -8,14 +8,14 @@ import { AccountService } from './account.service'
 import { ChangeEmailInput } from './inputs/change-email.input'
 import { ChangePasswordInput } from './inputs/change-password.input'
 import { CreateUserInput } from './inputs/create-user.input'
-import { UserModel } from './models/user.model'
+import { ProfileModel } from './models/profile.model'
 
 @Resolver('Account')
 export class AccountResolver {
 	constructor(private readonly accountService: AccountService) {}
 
 	@Authorization()
-	@Query(() => UserModel, { name: 'findProfile' })
+	@Query(() => ProfileModel, { name: 'findProfile' })
 	public async me(@Authorized('id') id: string) {
 		return await this.accountService.me(id)
 	}
