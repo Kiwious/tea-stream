@@ -10,6 +10,8 @@ import { OfflineStream } from './offline-stream'
 import { LoadingStream } from './loading-stream'
 import { StreamPlayer } from './stream-player'
 import { Skeleton } from '@/components/ui/common/skeleton'
+import { DEMO_USERNAME, DEMO_VIDEO_PATH } from '@/libs/constants/demo.constants'
+import { getMediaSource } from '@/utils/get-media-source'
 
 interface Props {
 	channel: FindChannelByUsernameQuery['findChannelByUsername']
@@ -26,7 +28,9 @@ export function StreamVideo({ channel }: Props) {
 
 	let content: JSX.Element
 
-	if (!participant && connectionState === ConnectionState.Connected) {
+	if (channel.username === DEMO_USERNAME) {
+		content = <StreamPlayer src={getMediaSource(DEMO_VIDEO_PATH)} />
+	} else if (!participant && connectionState === ConnectionState.Connected) {
 		content = <OfflineStream channel={channel} />
 	} else if (!participant || tracks.length === 0) {
 		content = <LoadingStream />

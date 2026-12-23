@@ -9,10 +9,11 @@ import { useEventListener } from 'usehooks-ts'
 import { FullscreenControl } from './fullscreen-control'
 
 interface Props {
-	participant: RemoteParticipant
+	participant?: RemoteParticipant
+	src?: string
 }
 
-export function StreamPlayer({ participant }: Props) {
+export function StreamPlayer({ participant, src }: Props) {
 	const videoRef = useRef<HTMLVideoElement>(null)
 	const wrapperRef = useRef<HTMLDivElement>(null)
 
@@ -63,7 +64,7 @@ export function StreamPlayer({ participant }: Props) {
 	)
 
 	useTracks([Track.Source.Camera, Track.Source.Microphone])
-		.filter(track => track.participant.identity === participant.identity)
+		.filter(track => track.participant.identity === participant?.identity)
 		.forEach(track => {
 			if (videoRef.current) {
 				track.publication.track?.attach(videoRef.current)
@@ -72,7 +73,7 @@ export function StreamPlayer({ participant }: Props) {
 
 	return (
 		<div ref={wrapperRef} className='relative flex h-full'>
-			<video ref={videoRef} />
+			<video ref={videoRef} src={src} autoPlay={!!src} loop muted playsInline />
 			<div className='absolute top-0 size-full opacity-0 hover:opacity-100'>
 				<div className='absolute bottom-0 flex h-16 w-full items-center justify-between px-4'>
 					<VolumeControl

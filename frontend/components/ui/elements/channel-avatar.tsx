@@ -32,9 +32,7 @@ export function ChannelAvatar({ size, channel, isLive = false }: Props) {
 			<Avatar
 				className={cn(
 					avatarSizes({ size }),
-					channel.username === DEMO_USERNAME
-						? 'ring-primary ring-2'
-						: isLive && 'ring-2 ring-rose-500'
+					isLive && 'ring-2 ring-rose-500'
 				)}
 			>
 				<AvatarImage
