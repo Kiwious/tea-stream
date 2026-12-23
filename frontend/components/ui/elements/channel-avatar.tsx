@@ -3,6 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { Avatar, AvatarFallback, AvatarImage } from '../common/avatar'
 import { cn } from 'cn'
 import { getMediaSource } from '@/utils/get-media-source'
+import { DEMO_USERNAME } from '@/libs/constants/demo.constants'
 
 const avatarSizes = cva('', {
 	variants: {
@@ -31,7 +32,9 @@ export function ChannelAvatar({ size, channel, isLive = false }: Props) {
 			<Avatar
 				className={cn(
 					avatarSizes({ size }),
-					isLive && 'ring-2 ring-rose-500'
+					channel.username === DEMO_USERNAME
+						? 'ring-primary ring-2'
+						: isLive && 'ring-2 ring-rose-500'
 				)}
 			>
 				<AvatarImage

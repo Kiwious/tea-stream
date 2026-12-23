@@ -4,10 +4,11 @@ import { ChannelAvatar } from '@/components/ui/elements/channel-avatar'
 import { ChannelVerified } from '@/components/ui/elements/channel-verified'
 import type { FindChannelByUsernameQuery } from '@/graphql/generated/output'
 import { useParticipants } from '@livekit/components-react'
-import { User } from 'lucide-react'
+import { FlaskConical, User } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { StreamActions, StreamActionsSkeleton } from './stream-actions'
 import { Skeleton } from '@/components/ui/common/skeleton'
+import { DEMO_USERNAME } from '@/libs/constants/demo.constants'
 
 interface Props {
 	channel: FindChannelByUsernameQuery['findChannelByUsername']
@@ -20,10 +21,12 @@ export function StreamInfo({ channel }: Props) {
 
 	const participantCount = participants.length - 1
 
+	const isDemo = channel.username === DEMO_USERNAME
+
 	return (
 		<div className='space-y-5'>
 			<h1 className='text-xl font-semibold'>
-				{channel.stream.title}{' '}
+				{isDemo ? t('demoStreamTitle') : channel.stream.title}{' '}
 				{channel.stream.category &&
 					` | ${channel.stream.category.title}`}
 			</h1>
@@ -43,6 +46,11 @@ export function StreamInfo({ channel }: Props) {
 							<div className='flex items-center gap-x-1 text-xs font-semibold text-rose-500'>
 								<User className='size-4' />
 								{participantCount} {t('viewers')}
+							</div>
+						) : isDemo ? (
+							<div className='text-primary flex items-center gap-x-1 text-xs font-semibold'>
+								<FlaskConical className='size-4' />
+								{t('demoInfo')}
 							</div>
 						) : (
 							<p className='text-muted-foreground text-xs font-semibold'>
