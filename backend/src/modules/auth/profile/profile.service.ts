@@ -122,12 +122,12 @@ export class ProfileService {
 		return true
 	}
 
-	public async reorderSocialLinks(list: SocialLinkOrderInput[]) {
+	public async reorderSocialLinks(user: User, list: SocialLinkOrderInput[]) {
 		if (!list.length) return
 
 		const updatePromises = list.map(socialLink => {
 			return this.prismaService.socialLink.update({
-				where: { id: socialLink.id },
+				where: { id: socialLink.id, userId: user.id },
 				data: { position: socialLink.position }
 			})
 		})
@@ -137,11 +137,15 @@ export class ProfileService {
 		return true
 	}
 
-	public async updateSocialLink(id: string, input: SocialLinkInput) {
+	public async updateSocialLink(
+		user: User,
+		id: string,
+		input: SocialLinkInput
+	) {
 		const { title, url } = input
 
 		await this.prismaService.socialLink.update({
-			where: { id },
+			where: { id, userId: user.id },
 			data: {
 				title,
 				url
@@ -151,8 +155,10 @@ export class ProfileService {
 		return true
 	}
 
-	public async removeSocialLink(id: string) {
-		await this.prismaService.socialLink.delete({ where: { id } })
+	public async removeSocialLink(user: User, id: string) {
+		await this.prismaService.socialLink.delete({
+			where: { id, userId: user.id }
+		})
 		return true
 	}
 
