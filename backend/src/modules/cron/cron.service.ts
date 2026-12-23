@@ -150,4 +150,14 @@ export class CronService {
 			}
 		})
 	}
+
+	@Cron(CronExpression.EVERY_30_MINUTES)
+	public async deleteOldDemoMessages() {
+		await this.prismaService.chatMessage.deleteMany({
+			where: {
+				stream: { user: { username: 'demo' } },
+				createdAt: { lte: new Date(Date.now() - 30 * 60 * 1000) }
+			}
+		})
+	}
 }
