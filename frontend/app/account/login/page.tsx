@@ -3,13 +3,19 @@ import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 
 export async function generateMetadata(): Promise<Metadata> {
-	const t = await getTranslations('auth.register')
+	const t = await getTranslations('auth.login')
 
 	return {
 		title: t('heading')
 	}
 }
 
-export default function LoginPage() {
-	return <LoginForm />
+export default async function LoginPage({
+	searchParams
+}: {
+	searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+}) {
+	const { demo } = await searchParams
+
+	return <LoginForm isDemo={demo !== undefined} />
 }

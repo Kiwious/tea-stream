@@ -8,7 +8,7 @@ import { AuthWrapper } from '../auth-wrapper'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Input } from '@/components/ui/common/input'
-import { Button } from '@/components/ui/common/button'
+import { Button, buttonVariants } from '@/components/ui/common/button'
 import { useCreateUserMutation } from '@/graphql/generated/output'
 import { toast } from '@/components/ui/common/toast'
 import { useState } from 'react'
@@ -17,11 +17,14 @@ import {
 	AlertDescription,
 	AlertTitle
 } from '@/components/ui/common/alert'
-import { CircleCheck } from 'lucide-react'
+import { CircleCheck, Play } from 'lucide-react'
 import { useTranslations } from 'next-intl'
+import Link from 'next/link'
+import { cn } from 'cn'
 
 export function CreateAccountForm() {
 	const t = useTranslations('auth.register')
+	const tLogin = useTranslations('auth.login')
 	const [isSuccess, setIsSuccess] = useState(false)
 	const [create, { loading: isLoadingCreate }] = useCreateUserMutation({
 		onCompleted: () => {
@@ -104,6 +107,22 @@ export function CreateAccountForm() {
 						>
 							{t('submitButton')}
 						</Button>
+
+						<div className='text-muted-foreground flex items-center gap-x-3 text-xs'>
+							<span className='bg-border h-px flex-1' />
+							{tLogin('or')}
+							<span className='bg-border h-px flex-1' />
+						</div>
+						<Link
+							href='/account/login?demo=true'
+							className={cn(
+								buttonVariants({ variant: 'outline' }),
+								'w-full'
+							)}
+						>
+							<Play className='fill-current' />
+							{tLogin('demoButton')}
+						</Link>
 					</form>
 				</FormProvider>
 			)}

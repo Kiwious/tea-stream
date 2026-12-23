@@ -8,6 +8,7 @@
 				"login": "Log in",
 				"register": "Sign up",
 				"profileMenu": {
+					"retry": "Could not load profile. Try again",
 					"logoutSuccess": "You have successfully logged out",
 					"channel": "My channel",
 					"dashboard": "Dashboard",
@@ -17,7 +18,8 @@
 						"loading": "Loading...",
 						"empty": "You have no notifications"
 					}
-				}
+				},
+				"demoButton": "Try the demo"
 			},
 			"search": {
 				"placeholder": "Search"
@@ -203,6 +205,8 @@
 			"passwordDescription": "The password you used when signing up.",
 			"forgotPassword": "Forgot password?",
 			"submitButton": "Log in",
+			"or": "or",
+			"demoButton": "Try the demo",
 			"successMessage": "You have successfully logged in",
 			"errorMessage": "Error while logging in"
 		},

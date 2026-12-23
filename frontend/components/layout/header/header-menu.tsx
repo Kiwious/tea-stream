@@ -5,6 +5,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { ProfileMenu } from './profile-menu'
+import { Play } from 'lucide-react'
 
 export function HeaderMenu() {
 	const t = useTranslations('layout.header.headerMenu')
@@ -18,10 +19,16 @@ export function HeaderMenu() {
 			) : (
 				<>
 					<Link href='/account/login'>
-						<Button variant='secondary'>{t('login')}</Button>
+						<Button variant='ghost'>{t('login')}</Button>
 					</Link>
 					<Link href='/account/create'>
-						<Button>{t('register')}</Button>
+						<Button variant='secondary'>{t('register')}</Button>
+					</Link>
+					<Link href='/account/login?demo=true'>
+						<Button className='ring-primary/30 hover:ring-primary/50 ring-4'>
+							<Play className='fill-current' />
+							{t('demoButton')}
+						</Button>
 					</Link>
 				</>
 			)}

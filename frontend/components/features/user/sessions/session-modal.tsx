@@ -59,7 +59,7 @@ export function SessionModal({ children, session }: Props) {
 							{formatDate(session.createdAt, locale, true)}
 						</span>
 					</div>
-					<YMaps>
+					<YMaps query={{ lang: 'en_US' }}>
 						<div className='h-75 w-full overflow-hidden rounded-lg'>
 							<Map
 								defaultState={{

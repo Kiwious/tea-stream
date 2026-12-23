@@ -11,7 +11,7 @@ import { AuthWrapper } from '../auth-wrapper'
 import { Input } from '@/components/ui/common/input'
 import { Button } from '@/components/ui/common/button'
 import { useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
 	InputOTP,
 	InputOTPGroup,
@@ -19,8 +19,15 @@ import {
 } from '@/components/ui/common/input-otp'
 import Link from 'next/link'
 import { useAuth } from '@/hooks/useAuth'
+import { Play } from 'lucide-react'
 
-export function LoginForm() {
+interface Props {
+	isDemo: boolean
+}
+
+const DEMO_LOGIN = { login: 'demo', password: 'Demo#12345' }
+
+export function LoginForm({ isDemo }: Props) {
 	const t = useTranslations('auth.login')
 
 	const router = useRouter()
@@ -41,7 +48,7 @@ export function LoginForm() {
 					type: 'success',
 					description: t('successMessage')
 				})
-				router.push('/dashboard/settings')
+				router.replace('/dashboard/settings')
 			}
 		}
 	})
@@ -68,6 +75,11 @@ export function LoginForm() {
 			}
 		})
 	}
+
+	useEffect(() => {
+		if (!isDemo) return
+		onSubmit(DEMO_LOGIN)
+	}, [isDemo])
 
 	return (
 		<AuthWrapper
@@ -104,7 +116,7 @@ export function LoginForm() {
 								name='login'
 								label={t('loginLabel')}
 								placeholder='johndoe'
-								description={t('loginLabel')}
+								description={t('loginDescription')}
 								disabled={isLoadingLogin}
 							/>
 
@@ -137,6 +149,26 @@ export function LoginForm() {
 					>
 						{t('submitButton')}
 					</Button>
+
+					{!isShowTwoFactor && (
+						<>
+							<div className='text-muted-foreground flex items-center gap-x-3 text-xs'>
+								<span className='bg-border h-px flex-1' />
+								{t('or')}
+								<span className='bg-border h-px flex-1' />
+							</div>
+							<Button
+								type='button'
+								variant='outline'
+								className='w-full'
+								disabled={isLoadingLogin}
+								onClick={() => onSubmit(DEMO_LOGIN)}
+							>
+								<Play className='fill-current' />
+								{t('demoButton')}
+							</Button>
+						</>
+					)}
 				</form>
 			</FormProvider>
 		</AuthWrapper>
