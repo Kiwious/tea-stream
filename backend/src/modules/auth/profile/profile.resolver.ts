@@ -60,22 +60,26 @@ export class ProfileResolver {
 		@Args('list', { type: () => [SocialLinkOrderInput] })
 		list: SocialLinkOrderInput[]
 	) {
-		return this.profileService.reorderSocialLinks(list)
+		return this.profileService.reorderSocialLinks(user, list)
 	}
 
 	@Authorization()
 	@Mutation(() => Boolean, { name: 'updateSocialLink' })
 	public async updateSocialLink(
+		@Authorized() user: User,
 		@Args('id') id: string,
 		@Args('data') input: SocialLinkInput
 	) {
-		return this.profileService.updateSocialLink(id, input)
+		return this.profileService.updateSocialLink(user, id, input)
 	}
 
 	@Authorization()
 	@Mutation(() => Boolean, { name: 'removeSocialLink' })
-	public async removeSocialLink(@Args('id') id: string) {
-		return this.profileService.removeSocialLink(id)
+	public async removeSocialLink(
+		@Authorized() user: User,
+		@Args('id') id: string
+	) {
+		return this.profileService.removeSocialLink(user, id)
 	}
 
 	@Authorization()
