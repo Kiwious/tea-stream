@@ -6,6 +6,10 @@
 
 **A full-stack live streaming platform: streams, live chat, follows and sponsorships.**
 
+[![Try the live demo](https://img.shields.io/badge/%E2%96%B6_Try_the_live_demo-18B9AE?style=for-the-badge)](https://tea-stream.de/account/login?demo=true)
+
+[tea-stream.de](https://tea-stream.de)
+
 [![Deploy](https://github.com/Kiwious/tea-stream/actions/workflows/deploy.yml/badge.svg)](https://github.com/Kiwious/tea-stream/actions/workflows/deploy.yml)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js_16-000000?logo=nextdotjs&logoColor=white)
@@ -22,6 +26,9 @@
 ## About
 
 TeaStream is a streaming platform modelled on Twitch. Users go live from OBS (RTMP or WHIP), while viewers chat in real time, follow channels and support streamers through paid sponsorship subscriptions. The project covers the full path: from the database and a type-safe GraphQL API to the frontend and an automated deployment to my own server.
+
+> [!NOTE]
+> The demo uses a shared account. You can browse, follow channels and chat, but settings, payments and streaming are disabled.
 
 ## Features
 
