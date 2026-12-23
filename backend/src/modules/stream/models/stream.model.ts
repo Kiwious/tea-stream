@@ -7,7 +7,11 @@ import { CategoryModel } from '../../category/models/category.model'
 import { ChatMessageModel } from '../../chat/models/chat-message.model'
 
 @ObjectType()
-export class StreamModel implements Stream {
+// Publicly queryable: stream credentials belong in ProfileStreamModel
+export class StreamModel implements Omit<
+	Stream,
+	'ingressId' | 'serverUrl' | 'streamKey'
+> {
 	@Field(() => ID)
 	id!: string
 
@@ -16,15 +20,6 @@ export class StreamModel implements Stream {
 
 	@Field(() => String, { nullable: true })
 	thumbnailUrl!: string | null
-
-	@Field(() => String, { nullable: true })
-	ingressId!: string | null
-
-	@Field(() => String, { nullable: true })
-	serverUrl!: string | null
-
-	@Field(() => String, { nullable: true })
-	streamKey!: string | null
 
 	@Field(() => Boolean)
 	isLive!: boolean

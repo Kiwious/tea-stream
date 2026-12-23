@@ -224,6 +224,49 @@ type PlanModel {
   updatedAt: DateTime!
 }
 
+type ProfileModel {
+  avatar: String
+  bio: String
+  createdAt: DateTime!
+  deactivatedAt: DateTime
+  displayName: String!
+  email: String!
+  followers: [FollowModel!]!
+  followings: [FollowModel!]!
+  id: ID!
+  isDeactivated: Boolean!
+  isEmailVerified: Boolean!
+  isTotpEnabled: Boolean!
+  isVerified: Boolean!
+  notificationSettings: NotificationSettingsModel!
+  notifications: [NotificationModel!]!
+  socialLinks: [SocialLinkModel!]!
+  sponsorshipPlans: [PlanModel!]!
+  sponsorshipSubscriptions: [SubscriptionModel!]!
+  stream: ProfileStreamModel!
+  updatedAt: DateTime!
+  username: String!
+}
+
+type ProfileStreamModel {
+  category: CategoryModel
+  categoryId: String
+  chatMessages: [ChatMessageModel!]!
+  createdAt: DateTime!
+  id: ID!
+  isChatEnabled: Boolean!
+  isChatFollowersOnly: Boolean!
+  isChatPremiumFollowersOnly: Boolean!
+  isLive: Boolean!
+  serverUrl: String
+  streamKey: String
+  thumbnailUrl: String
+  title: String!
+  updatedAt: DateTime!
+  user: UserModel!
+  userId: String!
+}
+
 type Query {
   findAllCategories: [CategoryModel!]!
   findAllStreams(filter: FiltersInput!): [StreamModel!]!
@@ -239,7 +282,7 @@ type Query {
   findMyTransactions: [TransactionModel!]!
   findNotificationsByUser: [NotificationModel!]!
   findNotificationsUnreadCount: Float!
-  findProfile: UserModel!
+  findProfile: ProfileModel!
   findRandomCategories: [CategoryModel!]!
   findRandomStreams: [StreamModel!]!
   findRecommendedChannels: [UserModel!]!
@@ -297,13 +340,10 @@ type StreamModel {
   chatMessages: [ChatMessageModel!]!
   createdAt: DateTime!
   id: ID!
-  ingressId: String
   isChatEnabled: Boolean!
   isChatFollowersOnly: Boolean!
   isChatPremiumFollowersOnly: Boolean!
   isLive: Boolean!
-  serverUrl: String
-  streamKey: String
   thumbnailUrl: String
   title: String!
   updatedAt: DateTime!
@@ -361,23 +401,18 @@ type UserModel {
   createdAt: DateTime!
   deactivatedAt: DateTime
   displayName: String!
-  email: String!
   followers: [FollowModel!]!
   followings: [FollowModel!]!
   id: ID!
   isDeactivated: Boolean!
   isEmailVerified: Boolean!
-  isTotpEnabled: Boolean!
   isVerified: Boolean!
   notificationSettings: NotificationSettingsModel!
   notifications: [NotificationModel!]!
-  password: String!
   socialLinks: [SocialLinkModel!]!
   sponsorshipPlans: [PlanModel!]!
   sponsorshipSubscriptions: [SubscriptionModel!]!
   stream: StreamModel!
-  telegramId: String
-  totpSecret: String
   updatedAt: DateTime!
   username: String!
 }
